@@ -15,3 +15,16 @@ go run ./cmd/respkit explain RESOURCE_NOT_FOUND
 In Go, use `resp.Inspect(err)` to retrieve classification metadata or `resp.Explain(err)` to get a human-readable summary. Metadata can include the mapper, source code, public code, and HTTP status.
 
 Review diagnostic output before logging or sharing it. Error causes and metadata may contain application-specific information even though the CLI does not print raw error messages by default.
+
+## Log HTTP errors with slog
+
+Run `go run ./examples/slog` from the repository root with Go 1.22 or later.
+The [complete handler and tests](https://github.com/ZihxS/RespKit/tree/main/examples/slog)
+use in-memory HTTP requests and the standard library. No server or external service is needed.
+
+The application owns the JSON logger and chooses the level. A missing item produces a warning
+with `RESOURCE_NOT_FOUND`, status 404 and mapper `app_error`. An unrecognized storage error
+produces an error record with `INTERNAL_ERROR`, status 500 and mapper `fallback`.
+
+Use the same engine for `Inspect` and `Fail` so both use the same mapping rules.
+Log only the public code, status and mapper. Keep raw errors, causes and request data out of the log.
