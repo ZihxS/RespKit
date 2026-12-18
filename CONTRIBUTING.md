@@ -23,6 +23,10 @@ acceptance criteria. The contributor-guide task is labeled good first issue.
   changes for backward compatibility.
 - `book/content/docs`: user and contributor documentation published on GitHub Pages.
 
+For an example of application-owned logging, see the [slog handler](examples/slog/main.go)
+and its [JSON and redaction tests](examples/slog/main_test.go). Run `go test ./examples/slog`
+with Go 1.22 or later.
+
 ## Before opening a pull request
 
 Submit changes to main through pull requests with passing CI checks, including changes by
